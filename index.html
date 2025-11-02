@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>براء - قمري الجميل</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Sans+Arabic:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Amiri', 'Noto Sans Arabic', serif;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+            color: #e8e8e8;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Beautiful Background Image with Overlay */
+        .background-gradient {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background-image: url('dave-hoefler-IVOJMKUQgeg-unsplash.jpg');
+            background-size: cover;
+            background-position: center center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            animation: backgroundShift 30s ease-in-out infinite;
+        }
+
+        .background-gradient::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(
+                135deg,
+                rgba(10, 0, 25, 0.5) 0%,
+                rgba(21, 0, 51, 0.4) 25%,
+                rgba(35, 0, 102, 0.35) 50%,
+                rgba(0, 51, 102, 0.4) 75%,
+                rgba(0, 17, 34, 0.5) 100%
+            );
+            z-index: 1;
+            animation: overlayFlow 20s ease infinite;
+        }
+        
+        .background-gradient::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(
+                ellipse at center,
+                transparent 0%,
+                rgba(0, 0, 0, 0.3) 70%,
+                rgba(0, 0, 0, 0.5) 100%
+            );
+            z-index: 1;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% {
+                background-position: center center;
+                transform: scale(1);
+            }
+            50% {
+                background-position: 55% 45%;
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes overlayFlow {
+            0% { opacity: 0.7; }
+            50% { opacity: 0.85; }
+            100% { opacity: 0.7; }
+        }
+
+        /* Moon */
+        .moon {
+            position: fixed;
+            top: 40px;
+            left: 30px;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.95), rgba(220, 200, 255, 0.6));
+            box-shadow: 
+                0 0 60px rgba(150, 100, 200, 0.8),
+                0 0 100px rgba(100, 50, 150, 0.6),
+                0 0 150px rgba(200, 150, 255, 0.4),
+                inset -20px -20px 0 rgba(0, 0, 0, 0.2);
+            z-index: 2;
+            animation: moonGlow 6s ease-in-out infinite;
+        }
+
+        @keyframes moonGlow {
+            0%, 100% {
+                opacity: 0.85;
+                transform: scale(1);
+                box-shadow: 
+                    0 0 60px rgba(150, 100, 200, 0.6),
+                    0 0 100px rgba(100, 50, 150, 0.4),
+                    inset -20px -20px 0 rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+                box-shadow: 
+                    0 0 80px rgba(150, 100, 200, 0.8),
+                    0 0 130px rgba(100, 50, 150, 0.6),
+                    inset -20px -20px 0 rgba(0, 0, 0, 0.2);
+            }
+        }
+
+        /* Stars Container */
+        .stars-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            overflow: hidden;
+        }
+
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            animation: twinkle 3s infinite;
+            box-shadow: 0 0 10px rgba(200, 200, 255, 0.8);
+        }
+
+        .star::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 1) 0%, rgba(200, 200, 255, 0.6) 70%, transparent 100%);
+        }
+
+        @keyframes twinkle {
+            0%, 100% {
+                opacity: 0.3;
+                transform: scale(0.8);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            position: relative;
+            z-index: 2;
+            max-width: 100%;
+            width: 100%;
+            margin: 0 auto;
+            padding: 20px 15px;
+            padding-top: 180px;
+        }
+
+        /* Title Section */
+        .title-section {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            animation: fadeInDown 1.5s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .main-title {
+            font-size: 3rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ffffff 0%, #d0c0ff 30%, #b090ff 60%, #8080ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 40px rgba(150, 100, 200, 0.5);
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            position: relative;
+            display: inline-block;
+            animation: titleShine 4s ease-in-out infinite;
+        }
+
+        @keyframes titleShine {
+            0%, 100% {
+                filter: brightness(1) drop-shadow(0 0 20px rgba(150, 100, 200, 0.4));
+            }
+            50% {
+                filter: brightness(1.4) drop-shadow(0 0 50px rgba(150, 100, 200, 0.7));
+            }
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            color: rgba(255, 255, 255, 0.85);
+            text-shadow: 0 0 20px rgba(150, 100, 200, 0.4);
+            letter-spacing: 2px;
+            margin-top: 10px;
+        }
+
+        /* Poem Content */
+        .poem-content {
+            position: relative;
+        }
+
+        .poem-stanza {
+            margin-bottom: 35px;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out forwards;
+            padding: 30px 25px;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(25px) saturate(180%);
+            -webkit-backdrop-filter: blur(25px) saturate(180%);
+            border-radius: 25px;
+            border: 1px solid rgba(150, 100, 200, 0.3);
+            box-shadow: 
+                0 15px 50px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 0 40px rgba(100, 50, 150, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .poem-stanza::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(150, 100, 200, 0.1) 0%, rgba(100, 150, 200, 0.08) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .poem-stanza:hover::before,
+        .poem-stanza:active::before {
+            opacity: 1;
+        }
+
+        .poem-stanza:hover,
+        .poem-stanza:active {
+            transform: translateY(-5px);
+            border-color: rgba(150, 100, 200, 0.4);
+            box-shadow: 
+                0 20px 70px rgba(0, 0, 0, 0.8),
+                inset 0 1px 0 rgba(255, 255, 255, 0.15),
+                0 0 60px rgba(100, 50, 150, 0.3);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .poem-stanza:nth-child(1) { animation-delay: 0.2s; }
+        .poem-stanza:nth-child(2) { animation-delay: 0.4s; }
+        .poem-stanza:nth-child(3) { animation-delay: 0.6s; }
+        .poem-stanza:nth-child(4) { animation-delay: 0.8s; }
+        .poem-stanza:nth-child(5) { animation-delay: 1s; }
+        .poem-stanza:nth-child(6) { animation-delay: 1.2s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .verse-line {
+            font-size: 1.5rem;
+            line-height: 2.8;
+            margin-bottom: 18px;
+            text-align: right;
+            color: #f0f0f0;
+            font-weight: 400;
+            letter-spacing: 1.5px;
+            text-shadow: 
+                0 2px 20px rgba(0, 0, 0, 0.9),
+                0 0 30px rgba(0, 0, 0, 0.6),
+                0 0 20px rgba(150, 100, 200, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            padding-right: 15px;
+        }
+
+        .verse-line::first-letter {
+            font-size: 1.4em;
+            color: rgba(255, 255, 255, 1);
+            text-shadow: 0 0 25px rgba(150, 100, 200, 0.4);
+        }
+
+        .verse-line:hover {
+            color: #ffffff;
+            transform: translateX(-5px);
+            text-shadow: 
+                0 2px 20px rgba(0, 0, 0, 0.9),
+                0 0 25px rgba(150, 100, 200, 0.4),
+                0 0 35px rgba(100, 50, 150, 0.3);
+            padding-right: 20px;
+        }
+
+        .verse-line.empty-line {
+            height: 15px;
+            margin: 10px 0;
+        }
+
+        /* Floating Sparkles */
+        .sparkle {
+            position: absolute;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.7);
+            pointer-events: none;
+            animation: sparkleFloat 12s infinite;
+            text-shadow: 0 0 15px rgba(200, 150, 255, 0.9);
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Design for Mobile */
+        @media (max-width: 768px) {
+            .background-gradient {
+                background-attachment: scroll;
+                animation: backgroundShift 25s ease-in-out infinite;
+            }
+
+            .moon {
+                width: 100px;
+                height: 100px;
+                top: 20px;
+                left: 20px;
+            }
+
+            .container {
+                padding: 15px 12px;
+                padding-top: 150px;
+            }
+
+            .main-title {
+                font-size: 2.5rem;
+                letter-spacing: 2px;
+            }
+
+            .subtitle {
+                font-size: 1.1rem;
+            }
+
+            .poem-stanza {
+                padding: 25px 20px;
+                margin-bottom: 30px;
+            }
+
+            .verse-line {
+                font-size: 1.3rem;
+                line-height: 2.5;
+                margin-bottom: 15px;
+                letter-spacing: 1px;
+            }
+
+            .poem-stanza:hover,
+            .poem-stanza:active {
+                transform: translateY(-3px);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .moon {
+                width: 80px;
+                height: 80px;
+                top: 15px;
+                left: 15px;
+            }
+
+            .container {
+                padding: 12px 10px;
+                padding-top: 120px;
+            }
+
+            .main-title {
+                font-size: 2rem;
+                letter-spacing: 1.5px;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .poem-stanza {
+                padding: 22px 18px;
+                margin-bottom: 25px;
+                border-radius: 20px;
+            }
+
+            .verse-line {
+                font-size: 1.15rem;
+                line-height: 2.3;
+                margin-bottom: 12px;
+                letter-spacing: 0.8px;
+                padding-right: 10px;
+            }
+
+            .verse-line:hover {
+                padding-right: 15px;
+            }
+
+            .star {
+                width: 2px;
+                height: 2px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .main-title {
+                font-size: 1.8rem;
+            }
+
+            .verse-line {
+                font-size: 1.05rem;
+                line-height: 2.1;
+            }
+
+            .poem-stanza {
+                padding: 20px 15px;
+            }
+        }
+
+        /* Touch Optimizations */
+        @media (hover: none) and (pointer: coarse) {
+            .poem-stanza:active {
+                transform: translateY(-3px);
+                background: rgba(255, 255, 255, 0.1);
+            }
+
+            .verse-line:hover {
+                transform: translateX(-3px);
+            }
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-gradient"></div>
+    <div class="moon"></div>
+    <div class="stars-container" id="starsContainer"></div>
+
+    <div class="container">
+        <div class="title-section">
+            <h1 class="main-title">براء</h1>
+            <p class="subtitle">قمري الجميل</p>
+        </div>
+
+        <div class="poem-content">
+            <div class="poem-stanza">
+                <div class="verse-line">قمري الجميل، يا نوري الرقيق،</div>
+                <div class="verse-line empty-line"></div>
+                <div class="verse-line">عيناكِ تضيئان الليل البهي.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">لأجل نظرتكِ، أستطيع أن أحرك السماوات،</div>
+                <div class="verse-line">وأطوي هذا العالم بين كفيكِ.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">لأجل حضوركِ، أود أن أتحمل كل ألم،</div>
+                <div class="verse-line">ولأجل حبكِ، سأبذل قلبي بلا كَلَم.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">أقطف قلبي وأهديك إياه،</div>
+                <div class="verse-line">فقط لأحس أنكِ هنا معي يا غايتي.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">لكن لا تتركيني في هذا الصمت الأليم،</div>
+                <div class="verse-line">فالوحدة أعظم عقوبةٍ وأحلك جَليم.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">أنتِ نفسي، صلاتي، وروحي،</div>
+                <div class="verse-line">وبدونك، لا أحتمل هذه الدُّنيا القاسية.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">براء... أريد أن أكون معكِ للأبد،</div>
+                <div class="verse-line">لا أحلام فقط، بل واقعٌ صادقٌ ومؤكد.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">لنذهب إلى بيت الله معًا يومًا ما،</div>
+                <div class="verse-line">يدًا بيد، وقلوبنا تتوحد بالدعاء والصفاء.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">لنبدأ حجنا معًا بمحبة وسلام،</div>
+                <div class="verse-line">حيث كل خطوة تُزيل الأحزان والآلام.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">لنمسك أيدينا أمام الكعبة الكريمة،</div>
+                <div class="verse-line">وندعو الله معًا، وجهًا لوجه، بنية صافية.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">يا براء، قمري، دعائي الأعظم،</div>
+                <div class="verse-line">في كل صلاة… أراكِ أمامي بالتمام.</div>
+            </div>
+
+            <div class="poem-stanza">
+                <div class="verse-line">أمام الله، سأظل دائمًا أتضرع،</div>
+                <div class="verse-line">لنجعلنا معًا… للأبد بلا انفصال.</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('starsContainer');
+        const isMobile = window.innerWidth <= 768;
+        const starCount = isMobile ? 80 : 150;
+        const starSizes = isMobile ? [1.5, 2, 2.5] : [2, 3, 4, 5];
+
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            const size = starSizes[Math.floor(Math.random() * starSizes.length)];
+            star.style.width = size + 'px';
+            star.style.height = size + 'px';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 100 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            starsContainer.appendChild(star);
+        }
+
+        // Create floating sparkles
+        const sparkleSymbols = ['✦', '✨', '⭐', '◆', '♡', '✧', '❋'];
+        function createSparkle() {
+            if (document.querySelectorAll('.sparkle').length > 10) return;
+
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.textContent = sparkleSymbols[Math.floor(Math.random() * sparkleSymbols.length)];
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.fontSize = (Math.random() * 0.8 + 1) + 'rem';
+            sparkle.style.animationDuration = (Math.random() * 4 + 10) + 's';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+
+            setTimeout(() => {
+                sparkle.remove();
+            }, 15000);
+        }
+
+        // Create sparkles periodically
+        const sparkleInterval = isMobile ? 2500 : 1500;
+        setInterval(createSparkle, sparkleInterval);
+
+        // Smooth scroll on load
+        window.addEventListener('load', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Parallax effect for moon on scroll (mobile optimized)
+        if (!isMobile) {
+            window.addEventListener('scroll', () => {
+                const moon = document.querySelector('.moon');
+                const scrollY = window.scrollY;
+                if (moon) {
+                    moon.style.transform = `translateY(${scrollY * 0.3}px)`;
+                }
+            }, { passive: true });
+        }
+
+        // Add initial sparkles
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => createSparkle(), i * 500);
+        }
+    </script>
+</body>
+</html>
+
